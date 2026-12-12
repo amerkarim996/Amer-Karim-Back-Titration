@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · المعايرة الراجعة</title>
+<meta name="description" content="المعايرة الراجعة لكربونات: الحمض المضاف، والحمض الزايد من قراءة القاعدة، والحمض اللي استهلكته العينة، وكتلة الكربونات ونسبتها.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:860px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:660px; color:var(--dim); font-size:14.5px; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], select {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.8);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:145px;
+  }
+  input[type=number]:focus, select:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:8px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, monospace; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number], select { width:125px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· المعايرة الراجعة</span></h1>
+  <p class="sub">بنضيف حمض زيادة على العينة، وبنعاير الحمض اللي فضل بقاعدة. الفرق بين الاتنين هو اللي العينة استهلكته، ومنه كتلة الكربونات ونسبتها في العينة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. الحمض اللي العينة استهلكته</h2>
+    <p class="hint">الحمض المضاف ناقص الحمض اللي عايرناه بالقاعدة = الحمض اللي اتفاعل مع العينة. الكربونات بتستهلك مولين حمض لكل مول.</p>
+    <div class="row">
+      <span class="field"><label for="carb">الكربونات</label><select id="carb"></select></span>
+      <span class="field"><label for="ac">تركيز الحمض (mol/L)</label><input type="number" id="ac" value="0.1" min="0.0001" step="0.01"></span>
+      <span class="field"><label for="av">حجم الحمض (mL)</label><input type="number" id="av" value="25" min="0.01" step="1"></span>
+      <span class="field"><label for="bc">تركيز القاعدة (mol/L)</label><input type="number" id="bc" value="0.1" min="0.0001" step="0.01"></span>
+      <span class="field"><label for="bv">حجم القاعدة (mL)</label><input type="number" id="bv" value="12.5" min="0.01" step="0.5"></span>
+      <span class="field"><label for="sm">كتلة العينة (g)</label><input type="number" id="sm" value="0.08" min="0.0001" step="0.01"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">الحمض المضاف</div><div class="v" id="totalOut">-</div></div>
+      <div class="cell"><div class="k">الحمض اللي فضل</div><div class="v" id="leftOut">-</div></div>
+      <div class="cell"><div class="k">الحمض اللي اتفاعل</div><div class="v" id="reactedOut">-</div></div>
+      <div class="cell"><div class="k">مولات الكربونات</div><div class="v" id="carbOut">-</div></div>
+      <div class="cell"><div class="k">كتلة الكربونات</div><div class="v" id="massOut">-</div></div>
+      <div class="cell"><div class="k">النسبة في العينة</div><div class="v" id="purityOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. القراءة المتوقعة للقاعدة</h2>
+    <p class="hint">لو العينة نقيّتها معروفة، ده الحجم اللي المفروض تقراه من القاعدة.</p>
+    <div class="row">
+      <span class="field"><label for="carb2">الكربونات</label><select id="carb2"></select></span>
+      <span class="field"><label for="ac2">تركيز الحمض (mol/L)</label><input type="number" id="ac2" value="0.1" min="0.0001" step="0.01"></span>
+      <span class="field"><label for="av2">حجم الحمض (mL)</label><input type="number" id="av2" value="25" min="0.01" step="1"></span>
+      <span class="field"><label for="bc2">تركيز القاعدة (mol/L)</label><input type="number" id="bc2" value="0.1" min="0.0001" step="0.01"></span>
+      <span class="field"><label for="sm2">كتلة العينة (g)</label><input type="number" id="sm2" value="0.08" min="0.0001" step="0.01"></span>
+      <span class="field"><label for="pu">النسبة (%)</label><input type="number" id="pu" value="100" min="0" step="1"></span>
+    </div>
+    <div class="out">
+      <div class="cell"><div class="k">حجم القاعدة المتوقع</div><div class="v" id="expOut">-</div></div>
+      <div class="cell"><div class="k">الحمض اللي هيفضل</div><div class="v" id="leftExpOut">-</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الكتل المولية للكربونات</h2>
+    <p class="hint">نفس المولات على كل كربونات بيدي كتلة مختلفة، لأن الكتلة المولية مختلفة.</p>
+    <table>
+      <thead><tr><th>الكربونات</th><th>الصيغة</th><th>الكتلة المولية (g/mol)</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var ids = ['carb','ac','av','bc','bv','sm','totalOut','leftOut','reactedOut','carbOut','massOut','purityOut','note'];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+  var el2 = {};
+  ['carb2','ac2','av2','bc2','sm2','pu','expOut','leftExpOut','note2','tableBody'].forEach(function (id) {
+    el2[id] = document.getElementById(id);
+  });
+
+  function fmt(value, digits) {
+    if (value === 0) return '0';
+    if (Math.abs(value) >= 1e5 || Math.abs(value) < 1e-4) return value.toExponential(4);
+    return String(Number(value.toPrecision(digits || 6)));
+  }
+
+  function showAnalysis() {
+    try {
+      var r = BackTitration.analyse({
+        carbonate: el.carb.value,
+        acidConc: Number(el.ac.value),
+        acidVolMl: Number(el.av.value),
+        baseConc: Number(el.bc.value),
+        baseVolMl: Number(el.bv.value),
+        sampleMass: Number(el.sm.value)
+      });
+      el.totalOut.innerHTML = '<b>' + fmt(r.totalMmol) + '</b> mmol';
+      el.leftOut.innerHTML = '<b>' + fmt(r.leftMmol) + '</b> mmol';
+      el.reactedOut.innerHTML = '<b>' + fmt(r.reactedMmol) + '</b> mmol';
+      el.carbOut.innerHTML = '<b>' + fmt(r.carbonateMmol) + '</b> mmol';
+      el.massOut.innerHTML = '<b>' + fmt(r.carbonateMassG) + '</b> g';
+      el.purityOut.innerHTML = '<b>' + r.purityPercent.toFixed(2) + '</b> %';
+      el.note.textContent = 'العينة فيها ' + fmt(r.carbonateMassG) + ' جرام ' + r.label + '، والكتلة المولية ' + r.molarMass.toFixed(3) + '.';
+      el.note.className = 'msg good';
+    } catch (err) {
+      ['totalOut','leftOut','reactedOut','carbOut','massOut','purityOut'].forEach(function (id) { el[id].textContent = '-'; });
+      el.note.textContent = err.message;
+      el.note.className = 'msg bad';
+    }
+  }
+
+  function showExpected() {
+    try {
+      var r = BackTitration.expectedBaseMl({
+        carbonate: el2.carb2.value,
+        acidConc: Number(el2.ac2.value),
+        acidVolMl: Number(el2.av2.value),
+        baseConc: Number(el2.bc2.value),
+        sampleMass: Number(el2.sm2.value),
+        purityPercent: Number(el2.pu.value)
+      });
+      el2.expOut.innerHTML = '<b>' + r.baseVolMl.toFixed(2) + '</b> mL';
+      el2.leftExpOut.innerHTML = '<b>' + fmt(r.leftMmol) + '</b> mmol';
+      el2.note2.textContent = 'لو النسبة ' + Number(el2.pu.value) + '٪، القاعدة هتقرا ' + r.baseVolMl.toFixed(2) + ' مل.';
+      el2.note2.className = 'msg good';
+    } catch (err) {
+      el2.expOut.textContent = el2.leftExpOut.textContent = '-';
+      el2.note2.textContent = err.message;
+      el2.note2.className = 'msg bad';
+    }
+  }
+
+  function fillSelects() {
+    BackTitration.carbonates.forEach(function (item) {
+      [el.carb, el2.carb2].forEach(function (sel) {
+        var option = document.createElement('option');
+        option.value = item.key;
+        option.textContent = item.label + ' ' + item.formula;
+        sel.appendChild(option);
+      });
+    });
+    el.carb.value = 'caco3';
+    el2.carb2.value = 'caco3';
+  }
+
+  function fillTable() {
+    el2.tableBody.textContent = '';
+    BackTitration.carbonateTable().forEach(function (row) {
+      var tr = document.createElement('tr');
+      var a = document.createElement('td'); a.textContent = row.label;
+      var b = document.createElement('td'); b.className = 'num'; b.textContent = row.formula;
+      var c = document.createElement('td'); c.className = 'num'; c.textContent = row.molarMass.toFixed(3);
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c);
+      el2.tableBody.appendChild(tr);
+    });
+  }
+
+  ['carb','ac','av','bc','bv','sm'].forEach(function (id) {
+    el[id].addEventListener(id === 'carb' ? 'change' : 'input', showAnalysis);
+  });
+  ['carb2','ac2','av2','bc2','sm2','pu'].forEach(function (id) {
+    el2[id].addEventListener(id === 'carb2' ? 'change' : 'input', showExpected);
+  });
+
+  fillSelects();
+  fillTable();
+  showAnalysis();
+  showExpected();
+})();
+</script>
+</body>
+</html>
