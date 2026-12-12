@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-back-titration",
+  "version": "1.0.0",
+  "description": "Back titration of a carbonate: the acid left over, the acid the sample used, the mass of carbonate and its percentage purity - an Arabic chemistry study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["chemistry", "back titration", "carbonate", "percentage purity", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
